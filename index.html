@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TokEarn Mini App</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#080808;
+color:white;
+overflow-x:hidden;
+}
+
+.bg-glow{
+position:fixed;
+width:400px;
+height:400px;
+border-radius:50%;
+background:#ff0050;
+filter:blur(140px);
+opacity:.18;
+top:-100px;
+right:-100px;
+z-index:-1;
+}
+
+.bg-glow2{
+position:fixed;
+width:350px;
+height:350px;
+border-radius:50%;
+background:#00f2ea;
+filter:blur(140px);
+opacity:.15;
+bottom:-100px;
+left:-100px;
+z-index:-1;
+}
+
+.card{
+background:rgba(255,255,255,0.06);
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,0.08);
+box-shadow:0 0 25px rgba(255,255,255,0.03);
+}
+
+.tiktok-btn{
+background:linear-gradient(90deg,#ff0050,#00f2ea);
+transition:.3s;
+}
+
+.tiktok-btn:hover{
+transform:scale(1.03);
+}
+
+.bottom-nav{
+background:rgba(20,20,20,.95);
+backdrop-filter:blur(10px);
+border-top:1px solid rgba(255,255,255,.08);
+}
+
+.ad-box{
+background:linear-gradient(135deg,#121212,#1f1f1f);
+border:1px solid rgba(255,255,255,0.06);
+}
+
+.live-dot{
+width:10px;
+height:10px;
+background:#00ff66;
+border-radius:50%;
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);opacity:1;}
+50%{transform:scale(1.4);opacity:.4;}
+100%{transform:scale(1);opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-glow"></div>
+<div class="bg-glow2"></div>
+
+<div class="max-w-md mx-auto min-h-screen pb-24">
+
+<!-- Header -->
+<div class="p-5 flex items-center justify-between">
+
+<div>
+<h1 class="text-2xl font-bold">
+TokEarn
+</h1>
+
+<p class="text-gray-400 text-sm">
+Earn From Social Traffic
+</p>
+</div>
+
+<div class="flex items-center gap-2">
+<div class="live-dot"></div>
+<span class="text-sm text-green-400">
+LIVE
+</span>
+</div>
+
+</div>
+
+<!-- Balance -->
+<div class="px-4">
+
+<div class="card rounded-3xl p-5">
+
+<div class="flex justify-between items-center">
+
+<div>
+<p class="text-gray-400 text-sm">
+Total Earnings
+</p>
+
+<h2 class="text-4xl font-bold mt-1">
+$128.45
+</h2>
+</div>
+
+<div class="text-right">
+<p class="text-gray-400 text-sm">
+Today's CPM
+</p>
+
+<h3 class="text-2xl font-semibold text-cyan-400">
+$3.92
+</h3>
+</div>
+
+</div>
+
+<div class="grid grid-cols-2 gap-3 mt-5">
+
+<button class="tiktok-btn rounded-2xl py-3 font-semibold">
+Withdraw
+</button>
+
+<button class="bg-white/10 rounded-2xl py-3 font-semibold">
+History
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Social Traffic -->
+<div class="px-4 mt-6">
+
+<div class="flex items-center justify-between mb-3">
+<h2 class="text-lg font-semibold">
+Traffic Sources
+</h2>
+
+<span class="text-sm text-gray-400">
+Realtime
+</span>
+</div>
+
+<div class="grid grid-cols-2 gap-3">
+
+<div class="card rounded-2xl p-4">
+<p class="text-blue-400 font-semibold">
+Facebook
+</p>
+
+<h3 class="text-3xl font-bold mt-2">
+12.8K
+</h3>
+
+<p class="text-gray-400 text-sm">
+Visitors
+</p>
+</div>
+
+<div class="card rounded-2xl p-4">
+<p class="text-pink-400 font-semibold">
+Instagram
+</p>
+
+<h3 class="text-3xl font-bold mt-2">
+8.2K
+</h3>
+
+<p class="text-gray-400 text-sm">
+Visitors
+</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- Ads Section -->
+<div class="px-4 mt-7">
+
+<div class="flex items-center justify-between mb-3">
+<h2 class="text-lg font-semibold">
+Watch Ads
+</h2>
+
+<span class="text-cyan-400 text-sm">
+Monetag + Adsterra
+</span>
+</div>
+
+<div class="space-y-4">
+
+<div class="ad-box rounded-3xl p-5">
+
+<div class="flex justify-between items-center">
+
+<div>
+<h3 class="font-semibold text-lg">
+Rewarded Ad
+</h3>
+
+<p class="text-gray-400 text-sm mt-1">
+Earn after viewing ads
+</p>
+</div>
+
+<span class="bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full text-xs">
+HIGH CPM
+</span>
+
+</div>
+
+<button 
+onclick="openMonetag()"
+class="tiktok-btn w-full mt-5 py-4 rounded-2xl font-semibold text-lg">
+Watch Now
+</button>
+
+</div>
+
+<div class="ad-box rounded-3xl p-5">
+
+<div class="flex justify-between items-center">
+
+<div>
+<h3 class="font-semibold text-lg">
+Social Traffic Link
+</h3>
+
+<p class="text-gray-400 text-sm mt-1">
+Open smart monetized page
+</p>
+</div>
+
+<span class="bg-pink-500/20 text-pink-400 px-3 py-1 rounded-full text-xs">
+TRENDING
+</span>
+
+</div>
+
+<button 
+onclick="openAdsterra()"
+class="bg-white/10 w-full mt-5 py-4 rounded-2xl font-semibold text-lg">
+Open Link
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Leaderboard -->
+<div class="px-4 mt-7">
+
+<div class="card rounded-3xl p-5">
+
+<div class="flex items-center justify-between">
+
+<h2 class="text-lg font-semibold">
+Top Earners
+</h2>
+
+<span class="text-sm text-gray-400">
+Today
+</span>
+
+</div>
+
+<div class="space-y-4 mt-5">
+
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-full bg-pink-500"></div>
+
+<div>
+<h4 class="font-medium">
+Rahim
+</h4>
+
+<p class="text-gray-400 text-sm">
+Facebook Traffic
+</p>
+</div>
+</div>
+
+<span class="font-bold text-green-400">
+$42
+</span>
+</div>
+
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-full bg-cyan-500"></div>
+
+<div>
+<h4 class="font-medium">
+Karim
+</h4>
+
+<p class="text-gray-400 text-sm">
+Instagram Reels
+</p>
+</div>
+</div>
+
+<span class="font-bold text-green-400">
+$37
+</span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Bottom Nav -->
+<div class="bottom-nav fixed bottom-0 left-0 right-0 max-w-md mx-auto flex justify-around py-4">
+
+<button class="flex flex-col items-center text-pink-400">
+<span>🏠</span>
+<p class="text-xs mt-1">Home</p>
+</button>
+
+<button class="flex flex-col items-center text-gray-400">
+<span>📊</span>
+<p class="text-xs mt-1">Stats</p>
+</button>
+
+<button class="flex flex-col items-center text-gray-400">
+<span>💰</span>
+<p class="text-xs mt-1">Earn</p>
+</button>
+
+<button class="flex flex-col items-center text-gray-400">
+<span>👤</span>
+<p class="text-xs mt-1">Profile</p>
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function openMonetag(){
+
+window.open(
+"https://YOUR-MONETAG-LINK.com",
+"_blank"
+);
+
+}
+
+function openAdsterra(){
+
+window.open(
+"https://YOUR-ADSTERRA-LINK.com",
+"_blank"
+);
+
+}
+
+</script>
+
+</body>
+  </html>
